@@ -1,0 +1,283 @@
+:root {
+  --primary-color: #5c6bc0; /* A slightly softer indigo/blue for primary actions */
+  --secondary-color: #3949ab; /* Deeper indigo for headings and strong elements */
+  --accent-color: #8c9eff; /* Lighter blue for highlights and interactive states */
+  --bg-color-light: #2a43d2; /* Very light blue for subtle background */
+  --bg-color-dark: #c5cae9; /* Slightly darker blue for gradient end */
+  --text-color: #263238; /* Dark grey for main text for readability */
+  --card-bg: #ffffff;
+  --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-color);
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* New background gradient */
+  background: linear-gradient(135deg, var(--bg-color-light) 0%, var(--bg-color-dark) 100%);
+  background-attachment: fixed; /* Ensures gradient covers full viewport even with scroll */
+}
+
+#root {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  text-align: center;
+  box-sizing: border-box;
+  /* Added a slight background to root to ensure content pops */
+  background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-medium);
+}
+
+h1, h2, h3 {
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+input, select {
+  padding: 0.85rem 1rem;
+  margin: 0.6rem auto; /* Centered inputs */
+  width: 100%;
+  max-width: 450px;
+  font-size: 1.05rem;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid #cbd5e1;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+  background-color: #fcfcfc; /* Slightly off-white for inputs */
+  
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.25); /* primary-color with transparency */
+  transform: translateY(-2px);
+}
+
+button {
+  padding: 0.85rem 1.5rem;
+  margin: 0.6rem auto; /* Centered buttons */
+  width: 100%;
+  max-width: 450px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  background-color: var(--primary-color);
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+}
+
+button:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-light);
+}
+
+/* Specific button styles for different actions */
+.bg-blue-600 {
+  background-color: #4b28a3; /* Brighter blue for actions */
+}
+.bg-blue-600:hover {
+  background-color: #2161da;
+}
+
+.bg-green-600 {
+  background-color: #43a047; /* Standard green */
+}
+.bg-green-600:hover {
+  background-color: #388e3c;
+}
+
+.bg-indigo-600 {
+  background-color: var(--primary-color);
+}
+.bg-indigo-600:hover {
+  background-color: var(--secondary-color);
+}
+
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-medium);
+  padding: 2.5rem;
+  margin: 2rem auto;
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+}
+
+.chart-container {
+  background: var(--card-bg);
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Quiz Options Styling */
+.option {
+  margin: 0.75rem auto; /* Centered options */
+  max-width: 450px; /* Constrain width for options */
+  padding: 1.2rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--border-radius-md);
+  background-color: #7a74c4; /* Slightly off-white for options */
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.option:hover {
+  background-color: var(--accent-color); /* Use accent color for hover */
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-light);
+}
+
+.option.selected {
+  background-color: var(--primary-color); /* Primary color for selected */
+  color: white;
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-medium);
+}
+
+.option.correct {
+  background-color: #e8f5e9; /* Light green */
+  color: #2e7d32; /* Dark green text */
+  border-color: #2e7d32;
+  font-weight: 600;
+}
+
+.option.wrong {
+  background-color: #ffebee; /* Light red */
+  color: #c62828; /* Dark red text */
+  border-color: #c62828;
+  font-weight: 600;
+}
+
+
+.result {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-top: 1.5rem;
+  color: var(--secondary-color);
+}
+
+/* Quiz ID display */
+.quiz-id-display {
+  background-color: #e3f2fd; /* Light blue */
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: var(--shadow-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quiz-id-display strong {
+  color: var(--secondary-color); /* Deeper color for ID */
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+/* Feedback messages */
+.feedback-message {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: inline-block;
+}
+
+.feedback-message.correct {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #16a34a;
+}
+
+.feedback-message.wrong {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  input, select, button, .option {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    max-width: 100%; /* Allow full width on smaller screens */
+  }
+
+  .card, .chart-container {
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+  }
+}
+
+@media (max-width: 480px) {
+  #root {
+    padding: 1rem;
+  }
+  .card, .chart-container {
+    padding: 1rem;
+    margin: 1rem auto;
+  }
+}
